@@ -1,8 +1,12 @@
 package com.sreenivas.achampeta;
 
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.window.SplashScreen;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -13,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
+    private LinearLayout splashScreen;
+    private ProgressBar loadingProgress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,12 +33,22 @@ public class MainActivity extends AppCompatActivity {
 
         // Initialize WebView
         webView = findViewById(R.id.webView);
+        splashScreen = findViewById(R.id.splashScreen);
+        loadingProgress = findViewById(R.id.loadingProgress);
 
         // Enable JavaScript if the website requires it
         webView.getSettings().setJavaScriptEnabled(true);
 
         // Keep website navigation inside the application
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient(){
+            @Override
+            public void onPageFinished(WebView view, String url) {
+
+                splashScreen.setVisibility(View.GONE);
+                webView.setVisibility(View.VISIBLE);
+                loadingProgress.setVisibility(View.GONE);
+            }
+        });
 
         // Load website
         webView.loadUrl("https://achampeta.com");
